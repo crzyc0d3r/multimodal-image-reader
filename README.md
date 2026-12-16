@@ -12,7 +12,7 @@ Requires Python 3.11+ and a separate [Ollama installation](https://ollama.com/).
 ollama pull llama3.2-vision
 ```
 
-Keep Ollama running, then from this project directory:
+Keep Ollama running. The image files in these examples are placeholders. Substitute paths to your own local images and run the commands from the project root.
 
 ```powershell
 python -B -m image_reader ask --image ./images/photo.png "Describe the objects and any visible text."
@@ -33,17 +33,7 @@ python -B -m image_reader --endpoint http://127.0.0.1:11434 ask --image ./images
 
 ## Data flow
 
-```mermaid
-flowchart LR
-    CLI[ask / ocr / chat] --> C[Conversation]
-    I[Selected local images] --> B[Signature and size checks / base64]
-    B --> C
-    C --> H[In-memory role history]
-    H --> API[Ollama POST /api/chat]
-    API --> V[Validate completed assistant response]
-    V --> H
-    V --> O[Terminal or new Markdown file]
-```
+![Multimodal Image Reader · Architecture and data flow](docs/architecture.svg)
 
 The REST API expects base64 image data, unlike SDK examples that accept paths or bytes. The client converts selected local files, requests `stream: false`, and appends the user and assistant messages only after a valid response. Failed turns leave history unchanged. Image instructions are treated as content in the OCR prompt; this is an instruction to the model, not an enforcement boundary.
 

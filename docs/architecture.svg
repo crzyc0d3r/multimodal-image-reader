@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="596" height="822" viewBox="0 0 596 822" role="img" aria-labelledby="title description">
+  <title id="title">Multimodal Image Reader · Architecture and data flow</title>
+  <desc id="description">ask / ocr / chat → Conversation. Selected local images → Signature and size checks / base64. Signature and size checks / base64 → Conversation. Conversation → In-memory role history. In-memory role history → Ollama POST /api/chat. Ollama POST /api/chat → Validate completed assistant response. Validate completed assistant response → In-memory role history. Validate completed assistant response → Terminal or new Markdown file.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-key" class="glyph"><circle cx="15" cy="17" r="11"/><path d="m23 25 19 19m-7-7 6-6m-1 11 5-5M12 14l2-2"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="594" height="820" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M144.07,185.26 C159.38,197.66 176.96,211.9 193.11,224.98" class="edge-bg"/><path d="M144.07,185.26 C159.38,197.66 176.96,211.9 193.11,224.98" class="edge"/><polygon class="arrow" points="195.23,222.05 200.96,231.34 190.69,227.66"/></g>
+    <g class="gray"><path d="M388,68.26 C388,77.73 388,88.27 388,98.55" class="edge-bg"/><path d="M388,68.26 C388,77.73 388,88.27 388,98.55" class="edge"/><polygon class="arrow" points="391.6,98.54 388,108.84 384.39,98.54"/></g>
+    <g class="gray"><path d="M341.57,189.34 C327.4,200.73 311.73,213.33 297.21,225.01" class="edge-bg"/><path d="M341.57,189.34 C327.4,200.73 311.73,213.33 297.21,225.01" class="edge"/><polygon class="arrow" points="299.72,227.62 289.44,231.26 295.21,222"/></g>
+    <g class="gray"><path d="M245,302.3 C245,311.85 245,322.45 245,332.67" class="edge-bg"/><path d="M245,302.3 C245,311.85 245,322.45 245,332.67" class="edge"/><polygon class="arrow" points="248.6,332.48 245,342.78 241.39,332.48"/></g>
+    <g class="gray"><path d="M218.3,415.3 C209.85,425.84 200.38,437.65 191.42,448.83" class="edge-bg"/><path d="M218.3,415.3 C209.85,425.84 200.38,437.65 191.42,448.83" class="edge"/><polygon class="arrow" points="194.4,450.87 185.15,456.65 188.78,446.35"/></g>
+    <g class="gray"><path d="M181.74,528.26 C189.83,538.71 198.92,550.46 207.65,561.73" class="edge-bg"/><path d="M181.74,528.26 C189.83,538.71 198.92,550.46 207.65,561.73" class="edge"/><polygon class="arrow" points="210.33,559.31 213.78,569.66 204.63,563.72"/></g>
+    <g class="gray"><path d="M281.32,572.56 C291.68,559.51 301.61,544.07 307,527.99 316.61,499.34 316.96,488.53 307,460 302.86,448.13 296.07,436.72 288.48,426.46" class="edge-bg"/><path d="M281.32,572.56 C291.68,559.51 301.61,544.07 307,527.99 316.61,499.34 316.96,488.53 307,460 302.86,448.13 296.07,436.72 288.48,426.46" class="edge"/><polygon class="arrow" points="285.72,428.77 282.11,418.47 291.35,424.28"/></g>
+    <g class="gray"><path d="M245,649.32 C245,658.96 245,669.5 245,679.71" class="edge-bg"/><path d="M245,649.32 C245,658.96 245,669.5 245,679.71" class="edge"/><polygon class="arrow" points="248.6,679.57 245,689.87 241.39,679.57"/></g>
+    <g class="ink"><rect class="node" x="0" y="117" width="206" height="68" rx="14"/><circle class="well" cx="31" cy="151" r="20"/><use xlink:href="#i-doc" transform="translate(17.8,137.8) scale(.55)"/><text x="124" y="157" class="main">ask / ocr / chat</text></g>
+    <g class="blue"><rect class="node" x="149.5" y="234" width="191" height="68" rx="14"/><circle class="well" cx="180.5" cy="268" r="20"/><use xlink:href="#i-doc" transform="translate(167.3,254.8) scale(.55)"/><text x="266" y="274" class="main">Conversation</text></g>
+    <g class="ink"><rect class="node" x="257" y="0" width="262" height="68" rx="14"/><circle class="well" cx="288" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(274.8,20.8) scale(.55)"/><text x="409" y="40" class="main">Selected local images</text></g>
+    <g class="violet"><rect class="node" x="232.5" y="113" width="311" height="76" rx="14"/><circle class="well" cx="263.5" cy="151" r="20"/><use xlink:href="#i-key" transform="translate(250.3,137.8) scale(.55)"/><text x="409" y="145.5" class="main">Signature and size checks /</text><text x="409" y="168.5" class="main">base64</text></g>
+    <g class="green"><rect class="node" x="106.5" y="347" width="277" height="68" rx="14"/><circle class="well" cx="137.5" cy="381" r="20"/><use xlink:href="#i-db" transform="translate(124.3,367.8) scale(.55)"/><text x="266" y="387" class="main">In-memory role history</text></g>
+    <g class="blue"><rect class="node" x="19" y="460" width="274" height="68" rx="14"/><circle class="well" cx="50" cy="494" r="20"/><use xlink:href="#i-send" transform="translate(36.8,480.8) scale(.55)"/><text x="177" y="500" class="main">Ollama POST /api/chat</text></g>
+    <g class="violet"><rect class="node" x="122.5" y="573" width="245" height="76" rx="14"/><circle class="well" cx="153.5" cy="611" r="20"/><use xlink:href="#i-shield" transform="translate(140.3,597.8) scale(.55)"/><text x="266" y="605.5" class="main">Validate completed</text><text x="266" y="628.5" class="main">assistant response</text></g>
+    <g class="ink"><rect class="node" x="136.5" y="694" width="217" height="76" rx="14"/><circle class="well" cx="167.5" cy="732" r="20"/><use xlink:href="#i-file" transform="translate(154.3,718.8) scale(.55)"/><text x="266" y="726.5" class="main">Terminal or new</text><text x="266" y="749.5" class="main">Markdown file</text></g>
+  </g>
+</svg>
